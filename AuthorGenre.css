@@ -1,0 +1,32 @@
+.author-genre {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.genre-pill {
+  display: inline-block;
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+  background: #f6e9e2;
+  color: #8b4a2b;
+  text-decoration: none;
+}
+
+.genre-pill:hover {
+  text-decoration: underline;
+}
+
+.author-name {
+  font-size: 18px;
+  color: #6b5a52;
+  text-decoration: none;
+}
+
+.author-name:hover {
+  color: #8b4a2b;
+  text-decoration: underline;
+}
