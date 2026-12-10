@@ -6,6 +6,7 @@ import studentRoutes from './src/routes/studentRoutes.js';
 import { notFound } from './src/middleware/notFound.js';
 import { errorHandler } from './src/middleware/errorHandler.js';
 import { protect } from "./src/middleware/authMiddleware.js";
+import bookRoutes from './src/routes/bookRoutes.js';
 
 const app=express();
 const PORT=3000;
@@ -19,6 +20,7 @@ app.use ((req,res,next)=>{
 
 app.use("/api/students",protect,studentRoutes)
 app.use('/api/auth',authRoutes)
+app.use("/api/books", bookRoutes);
 
 app.get("/",(req,res)=>{
     res.send ("Hello coder, i am from backend")
