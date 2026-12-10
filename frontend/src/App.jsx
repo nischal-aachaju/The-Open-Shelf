@@ -1,13 +1,11 @@
 import React from 'react'
-import Hero from './components/landing/Hero'
+import Home from './pages/Home'
+import Admin from './pages/Admin'
 
 const App = () => {
-  return (
-    <div>
-      <Hero/>
-      App
-    </div>
-  )
+  return window.location.pathname.replace(/\/$/, '').endsWith('/admin')
+    ? <Admin />
+    : <Home />
 }
 
 export default App
