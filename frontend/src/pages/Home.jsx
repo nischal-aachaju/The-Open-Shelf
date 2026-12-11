@@ -2,19 +2,30 @@ import React from 'react'
 import './Home.css'
 
 const defaultPatanWeek = [
-  { day: 'Monday', open: '09:00', close: '19:00', closed: false },
-  { day: 'Tuesday', open: '09:00', close: '19:00', closed: false },
-  { day: 'Wednesday', open: '09:00', close: '19:00', closed: false },
-  { day: 'Thursday', open: '09:00', close: '19:00', closed: false },
-  { day: 'Friday', open: '09:00', close: '19:00', closed: false },
-  { day: 'Saturday', open: '10:00', close: '17:00', closed: false },
-  { day: 'Sunday', open: '10:00', close: '16:00', closed: true },
+  { dayOfWeek: 'Monday', openTime: '09:00', closeTime: '19:00', isClosed: false },
+  { dayOfWeek: 'Tuesday', openTime: '09:00', closeTime: '19:00', isClosed: false },
+  { dayOfWeek: 'Wednesday', openTime: '09:00', closeTime: '19:00', isClosed: false },
+  { dayOfWeek: 'Thursday', openTime: '09:00', closeTime: '19:00', isClosed: false },
+  { dayOfWeek: 'Friday', openTime: '09:00', closeTime: '19:00', isClosed: false },
+  { dayOfWeek: 'Saturday', openTime: '10:00', closeTime: '17:00', isClosed: false },
+  { dayOfWeek: 'Sunday', openTime: '10:00', closeTime: '16:00', isClosed: true },
 ]
+
+function normalizeSchedule(savedSchedule) {
+  if (!Array.isArray(savedSchedule)) return defaultPatanWeek
+
+  return savedSchedule.map((entry) => ({
+    dayOfWeek: entry.dayOfWeek || entry.day,
+    openTime: entry.openTime || entry.open,
+    closeTime: entry.closeTime || entry.close,
+    isClosed: typeof entry.isClosed === 'boolean' ? entry.isClosed : Boolean(entry.closed),
+  }))
+}
 
 function getPatanWeek() {
   try {
     const saved = JSON.parse(window.localStorage.getItem('open-shelf-branch-hours') || 'null')
-    return saved?.schedule || defaultPatanWeek
+    return normalizeSchedule(saved?.schedule)
   } catch {
     return defaultPatanWeek
   }
@@ -100,8 +111,8 @@ function BranchCard({ branch }) {
         <details className="today-hours">
           <summary>Today’s hours</summary>
           <p>Today <strong>{branch.today}</strong></p>
-          {branch.week ? branch.week.map(({ day, open, close, closed }) => (
-            <p key={day}>{day} <strong>{closed ? 'Closed' : `${formatTime(open)} – ${formatTime(close)}`}</strong></p>
+          {branch.week ? branch.week.map(({ dayOfWeek, openTime, closeTime, isClosed }) => (
+            <p key={dayOfWeek}>{dayOfWeek} <strong>{isClosed ? 'Closed' : `${formatTime(openTime)} – ${formatTime(closeTime)}`}</strong></p>
           )) : <p className="weekly-note">Weekly hours · {branch.weekly}</p>}
           <p className="weekly-note">Hours may change on public holidays.</p>
         </details>
@@ -118,14 +129,25 @@ function BranchCard({ branch }) {
 export default function Home() {
   const patanWeek = getPatanWeek()
   const patanToday = patanWeek[new Date().getDay() === 0 ? 6 : new Date().getDay() - 1]
-  const patanStatus = patanToday.closed
+  const now = new Date()
+  const currentMinutes = now.getHours() * 60 + now.getMinutes()
+  const timeToMinutes = (value) => {
+    const [hour, minute] = value.split(':').map(Number)
+    return hour * 60 + minute
+  }
+  const isOpenNow = !patanToday.isClosed
+    && timeToMinutes(patanToday.openTime) <= currentMinutes
+    && currentMinutes < timeToMinutes(patanToday.closeTime)
+  const patanStatus = patanToday.isClosed
     ? 'Closed today'
-    : `Open until ${formatTime(patanToday.close)}`
+    : isOpenNow
+      ? `Open until ${formatTime(patanToday.closeTime)}`
+      : 'Closed now'
   const patanBranch = {
     ...branches[0],
     status: patanStatus,
-    statusType: patanToday.closed ? 'closing' : 'open',
-    today: patanToday.closed ? 'Closed' : `${formatTime(patanToday.open)} – ${formatTime(patanToday.close)}`,
+    statusType: patanToday.isClosed || !isOpenNow ? 'closing' : 'open',
+    today: patanToday.isClosed ? 'Closed' : `${formatTime(patanToday.openTime)} – ${formatTime(patanToday.closeTime)}`,
     week: patanWeek,
   }
   const visibleBranches = [patanBranch, ...branches.slice(1)]

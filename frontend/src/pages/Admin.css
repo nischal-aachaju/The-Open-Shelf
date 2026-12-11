@@ -47,6 +47,7 @@
 .schedule-glance b { color: #342a24; font-weight: 600; }
 .reader-preview-link { display: block; margin-top: 14px; color: #8c4a28; font-size: 10px; font-weight: 600; text-decoration: none; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
+.save-row .save-error { color: #a23b32; font-weight: 600; }
 
 @media (max-width: 760px) {
   .hours-admin-grid { grid-template-columns: 1fr; }
