@@ -16,5 +16,11 @@ export function protect(req, res, next) {
   }
 
   req.userId = decoded.id;
+  req.userRole = decoded.role;
   next();
+  
 }
+export const authorize = (...roles) => (req, res, next) => {
+  if (!roles.includes(req.userRole)) throw new AppError("Forbidden", 403);
+  next();
+};

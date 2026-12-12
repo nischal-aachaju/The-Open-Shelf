@@ -10,10 +10,9 @@ export const cookieOptions = {
   maxAge: 24 * 60 * 60 * 1000,
 };
 export const clearCookieOptions = baseOptions;
-export function signToken(userId) {
-  const secret = process.env.JWT_SECRET || process.env.JWT_SCRECT;
-  return jwt.sign({ id: userId }, secret, {
-    expiresIn: process.env.JWT_EXPIRES_IN || process.env.JTW_EXPIRES_IN || "1d",
+export function signToken(userId, role) {
+  return jwt.sign({ id: userId, role }, process.env.JWT_SECRET, {
+    expiresIn: process.env.JWT_EXPIRES_IN || "1d",
   });
 }
 export function verifyToken(token) {
