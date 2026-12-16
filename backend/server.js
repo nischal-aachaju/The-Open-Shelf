@@ -1,3 +1,4 @@
+import "dotenv/config";
 import express from "express";
 import cookieParser from "cookie-parser";
 import { initDb } from './src/config/initDb.js';
@@ -22,6 +23,8 @@ app.use ((req,res,next)=>{
 app.use("/api/students",protect,studentRoutes)
 app.use('/api/auth',authRoutes)
 app.use("/api/admin", adminRoutes);
+app.use("/api/books", bookRoutes);
+app.use("/api/libraries", libraryRoutes);
 app.get("/",(req,res)=>{
     res.send ("Hello coder, i am from backend")
 })
