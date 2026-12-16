@@ -1,0 +1,56 @@
+import express from "express";
+import cookieParser from "cookie-parser";
+import { initDb } from './src/config/initDb.js';
+import authRoutes from './src/routes/authRoutes.js'
+import studentRoutes from './src/routes/studentRoutes.js';
+import { notFound } from './src/middleware/notFound.js';
+import { errorHandler } from './src/middleware/errorHandler.js';
+import { protect } from "./src/middleware/authMiddleware.js";
+
+const app=express();
+const PORT=3000;
+
+app.use (express.json());
+app.use (cookieParser());
+app.use ((req,res,next)=>{
+    console.log(`${ req.method} ${ req.url}`);
+    next();
+});
+
+app.use("/api/students",protect,studentRoutes)
+app.use('/api/auth',authRoutes)
+
+app.get("/",(req,res)=>{
+    res.send ("Hello coder, i am from backend")
+})
+
+app.get("/api/health",(req,res)=>{
+    res.json({
+        status:"Ok",
+        message: "The server is healthy"
+    })
+})
+
+app.get("/api/about",(req,res)=>{
+    res.json ({
+        project:"class",
+        version:"v1.2.1"
+    })
+})
+
+app.use(notFound);
+app.use(errorHandler);
+async function  start() {
+    try{
+
+        await initDb();
+        app.listen(PORT,()=>{
+        console.log(`Server is running on port ${PORT}`);
+})
+    }catch (error ){
+        console.error("Could not start server:", error.message);
+        process.exitCode = 1;
+    }
+}
+
+start();
