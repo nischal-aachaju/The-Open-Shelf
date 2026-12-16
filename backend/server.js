@@ -3,9 +3,11 @@ import cookieParser from "cookie-parser";
 import { initDb } from './src/config/initDb.js';
 import authRoutes from './src/routes/authRoutes.js'
 import studentRoutes from './src/routes/studentRoutes.js';
+import libraryRoutes from './src/routes/libraryRoutes.js'; // NEW
 import { notFound } from './src/middleware/notFound.js';
 import { errorHandler } from './src/middleware/errorHandler.js';
 import { protect } from "./src/middleware/authMiddleware.js";
+import bookRoutes from './src/routes/bookRoutes.js';
 
 const app=express();
 const PORT=3000;
