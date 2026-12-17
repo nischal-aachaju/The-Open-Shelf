@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getAuthorGenre } from "../../api/books";
 import "./AuthorGenre.css";
 
 function AuthorGenre({ bookId }) {
@@ -7,32 +8,27 @@ function AuthorGenre({ bookId }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const controller = new AbortController();
+    let cancelled = false;
 
-    async function loadAuthorGenre() {
+    async function load() {
       setLoading(true);
       setError("");
       try {
-        const response = await fetch(`/api/books/${bookId}/author-genre`, {
-          signal: controller.signal,
-        });
-        if (response.status === 404) {
-          setError("Author and genre not found.");
-          setLoading(false);
-          return;
-        }
-        if (!response.ok) throw new Error("Request failed");
-        setBook(await response.json());
-        setLoading(false);
+        const data = await getAuthorGenre(bookId);
+        if (!cancelled) setBook(data);
       } catch (err) {
-        if (err.name === "AbortError") return;
-        setError("Could not load author and genre. Please try again.");
-        setLoading(false);
+        if (!cancelled) {
+          setError(err.status === 404 ? "Author and genre not found." : err.message);
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
       }
     }
 
-    loadAuthorGenre();
-    return () => controller.abort();
+    load();
+    return () => {
+      cancelled = true;
+    };
   }, [bookId]);
 
   if (loading) return <p className="author-genre-message">Loading...</p>;
