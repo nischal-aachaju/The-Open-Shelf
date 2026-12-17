@@ -3,6 +3,7 @@ import { createUsersTable } from "../models/userModel.js";
 import { createLibrariesTable } from "../models/libraryModel.js";
 
 import { createBooksTable } from "../models/bookModel.js";
+import { createDashboardTables } from "../models/dashboardModel.js";
 
 export async function initDb() {
   await ensureDatabase();
@@ -10,4 +11,5 @@ export async function initDb() {
   await createUsersTable();
   await createLibrariesTable();
   await createBooksTable();
+  await createDashboardTables();
 }

@@ -13,6 +13,18 @@ import adminRoutes from "./src/routes/adminRoutes.js";
 const app=express();
 const PORT=process.env.PORT;
 
+app.use((req, res, next) => {
+    const origin = process.env.CLIENT_URL?.trim().replace(/\/$/, "");
+    if (!origin || req.headers.origin === origin) {
+        res.header("Access-Control-Allow-Origin", origin || req.headers.origin || "*");
+        res.header("Vary", "Origin");
+        res.header("Access-Control-Allow-Credentials", "true");
+        res.header("Access-Control-Allow-Headers", "Content-Type");
+        res.header("Access-Control-Allow-Methods", "GET,POST,PATCH,PUT,DELETE,OPTIONS");
+    }
+    if (req.method === "OPTIONS") return res.sendStatus(204);
+    next();
+});
 app.use (express.json());
 app.use (cookieParser());
 app.use ((req,res,next)=>{
