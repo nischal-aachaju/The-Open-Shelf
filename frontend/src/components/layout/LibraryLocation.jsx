@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { getLibraryLocation } from "../../api/libraries";
 import "./LibraryLocation.css";
 
 function LibraryLocation({ libraryId }) {
@@ -7,32 +8,27 @@ function LibraryLocation({ libraryId }) {
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
-    const controller = new AbortController();
+    let cancelled = false;
 
-    async function loadLocation() {
+    async function load() {
       setLoading(true);
       setError("");
       try {
-        const response = await fetch(`/api/libraries/${libraryId}/location`, {
-          signal: controller.signal,
-        });
-        if (response.status === 404) {
-          setError("Library location not found.");
-          setLoading(false);
-          return;
-        }
-        if (!response.ok) throw new Error("Request failed");
-        setLibrary(await response.json());
-        setLoading(false);
+        const data = await getLibraryLocation(libraryId);
+        if (!cancelled) setLibrary(data);
       } catch (err) {
-        if (err.name === "AbortError") return;
-        setError("Could not load the library location. Please try again.");
-        setLoading(false);
+        if (!cancelled) {
+          setError(err.status === 404 ? "Library location not found." : err.message);
+        }
+      } finally {
+        if (!cancelled) setLoading(false);
       }
     }
 
-    loadLocation();
-    return () => controller.abort();
+    load();
+    return () => {
+      cancelled = true;
+    };
   }, [libraryId]);
 
   if (loading) return <p className="library-location-message">Loading...</p>;
