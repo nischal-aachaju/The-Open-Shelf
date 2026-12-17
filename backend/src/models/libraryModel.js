@@ -30,6 +30,13 @@ export async function createLibrariesTable() {
       ADD COLUMN IF NOT EXISTS phone VARCHAR(30)
   `);
 
+  // Borrowing and delivery availability
+  await pool.query(`
+    ALTER TABLE libraries
+      ADD COLUMN IF NOT EXISTS supports_borrowing BOOLEAN NOT NULL DEFAULT FALSE,
+      ADD COLUMN IF NOT EXISTS supports_delivery BOOLEAN NOT NULL DEFAULT FALSE
+  `);
+
   // Sample libraries, added only when the table is empty
   const count = await pool.query("SELECT COUNT(*) FROM libraries");
   if (Number(count.rows[0].count) === 0) {
@@ -110,6 +117,15 @@ export async function setOwnerStatus(id, currentStatus, newStatus) {
 export async function findLocationById(id) {
   const result = await pool.query(
     `SELECT id, name, address_line, area, city, district, latitude, longitude
+     FROM libraries WHERE id = $1`,
+    [id]
+  );
+  return result.rows[0] || null;
+}
+
+export async function findServicesById(id) {
+  const result = await pool.query(
+    `SELECT id, name, supports_borrowing, supports_delivery
      FROM libraries WHERE id = $1`,
     [id]
   );
