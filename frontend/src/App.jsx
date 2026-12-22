@@ -1,16 +1,16 @@
-import React from 'react'
+import { Route, Routes } from 'react-router-dom'
 import Hero from './components/landing/Hero'
-
+import Dashboard from './pages/Dashboard'
+import ProtectedRoute from './routes/ProtectedRoute'
 
 const App = () => {
   return (
-    <div>
-      <Hero/>
-<<<<<<< HEAD
-    
-=======
->>>>>>> 25fd057ed9840b9b05f29d687bc9ab56ccd74c50
-    </div>
+    <Routes>
+      <Route path="/" element={<Hero />} />
+      <Route element={<ProtectedRoute />}>
+        <Route path="/dashboard" element={<Dashboard />} />
+      </Route>
+    </Routes>
   )
 }
 

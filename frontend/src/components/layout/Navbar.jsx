@@ -1,5 +1,3 @@
-import React from 'react'
-import Container from './Container'
 import Button from '../ui/Button'
 
 const Navbar = () => {
