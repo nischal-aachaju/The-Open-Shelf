@@ -7,7 +7,6 @@ import studentRoutes from './src/routes/studentRoutes.js';
 import libraryRoutes from './src/routes/libraryRoutes.js'; // NEW
 import { notFound } from './src/middleware/notFound.js';
 import { errorHandler } from './src/middleware/errorHandler.js';
-import { protect } from "./src/middleware/authMiddleware.js";
 import bookRoutes from './src/routes/bookRoutes.js';
 import adminRoutes from "./src/routes/adminRoutes.js";
 const app=express();
@@ -20,7 +19,7 @@ app.use ((req,res,next)=>{
     next();
 });
 
-app.use("/api/students",protect,studentRoutes)
+app.use("/api/students", studentRoutes)
 app.use('/api/auth',authRoutes)
 app.use("/api/admin", adminRoutes);
 app.use("/api/books", bookRoutes);
