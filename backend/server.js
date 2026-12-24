@@ -1,6 +1,7 @@
 import "dotenv/config";
 import express from "express";
 import cookieParser from "cookie-parser";
+import { createCorsMiddleware } from "./src/config/cors.js";
 import { initDb } from './src/config/initDb.js';
 import authRoutes from './src/routes/authRoutes.js'
 import studentRoutes from './src/routes/studentRoutes.js';
@@ -12,6 +13,7 @@ import adminRoutes from "./src/routes/adminRoutes.js";
 const app=express();
 const PORT=process.env.PORT;
 
+app.use(createCorsMiddleware());
 app.use (express.json());
 app.use (cookieParser());
 app.use ((req,res,next)=>{
