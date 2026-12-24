@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { useLocation, useNavigate } from "react-router-dom";
+import { Link, useLocation, useNavigate } from "react-router-dom";
 import AuthCard from "../components/auth/AuthCard";
 import Button from "../components/ui/Button";
 import Input from "../components/ui/Input";
@@ -58,6 +58,14 @@ export default function Login() {
     <AuthCard
       title="Welcome back"
       subtitle="Log in to continue to The Open Shelf."
+      footer={
+        <>
+          New to The Open Shelf?{" "}
+          <Link className="font-semibold text-brand-700 hover:underline" to="/register">
+            Create an account
+          </Link>
+        </>
+      }
     >
       <form className="space-y-5" onSubmit={handleSubmit} noValidate>
         <Input

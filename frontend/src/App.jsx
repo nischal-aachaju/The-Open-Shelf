@@ -2,6 +2,7 @@ import { Route, Routes } from 'react-router-dom'
 import Hero from './components/landing/Hero'
 import Dashboard from './pages/Dashboard'
 import Login from './pages/Login'
+import Register from './pages/Register'
 import GuestRoute from './routes/GuestRoute'
 import ProtectedRoute from './routes/ProtectedRoute'
 
@@ -11,6 +12,7 @@ const App = () => {
       <Route path="/" element={<Hero />} />
       <Route element={<GuestRoute />}>
         <Route path="/login" element={<Login />} />
+        <Route path="/register" element={<Register />} />
       </Route>
       <Route element={<ProtectedRoute />}>
         <Route path="/dashboard" element={<Dashboard />} />

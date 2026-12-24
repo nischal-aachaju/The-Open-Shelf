@@ -10,6 +10,7 @@ const Navbar = () => {
       <img className='h-12 ' src="https://res.cloudinary.com/csazkg1q/image/upload/f_auto,q_auto/theopenshelflogo.png" alt="The Open shelf" />
       <div className=' flex gap-3'>
         <Button as={Link} to="/login" variant='light'>Log in</Button>
+        <Button as={Link} to="/register" variant='light'>Sign up</Button>
         <button className='h-12' onClick={mbl_navbar}>
           <img className='h-8' src="src\assets\menu.png" alt="menu" />
         </button>
