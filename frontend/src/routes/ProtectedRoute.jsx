@@ -7,7 +7,7 @@ export default function ProtectedRoute({ allowedRoles }) {
     return <p className="p-10 text-center text-slate-600">Loading...</p>;
   }
   if (!user) {
-    return <Navigate to="/" replace state={{ from: location }} />;
+    return <Navigate to="/login" replace state={{ from: location }} />;
   }
   if (allowedRoles?.length) {
     const userRoles = Array.isArray(user.roles)
