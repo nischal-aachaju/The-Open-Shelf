@@ -37,12 +37,21 @@ function AuthorGenre({ bookId }) {
 
   return (
     <div className="author-genre">
-      <a
-        className="genre-pill"
-        href={`/catalogue?genre=${encodeURIComponent(book.genre)}`}
-      >
-        {book.genre}
-      </a>
+      <div className="genre-list">
+        {book.genres.length > 0 ? (
+          book.genres.map((genre) => (
+            <a
+              key={genre.id}
+              className="genre-pill"
+              href={`/catalogue?genre=${encodeURIComponent(genre.name)}`}
+            >
+              {genre.name}
+            </a>
+          ))
+        ) : (
+          <span className="genre-pill">No genre</span>
+        )}
+      </div>
       <a
         className="author-name"
         href={`/catalogue?author=${encodeURIComponent(book.author)}`}
