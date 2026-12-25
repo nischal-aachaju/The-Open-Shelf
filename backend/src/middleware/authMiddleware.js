@@ -37,3 +37,18 @@ export const authorize = (...roles) => (req, res, next) => {
   if (!roles.includes(req.userRole)) throw new AppError("Forbidden", 403);
   next();
 };
+
+const SAFE_METHODS = new Set(["GET", "HEAD", "OPTIONS"]);
+
+export function validateOrigin(req, res, next) {
+  if (SAFE_METHODS.has(req.method)) {
+    return next();
+  }
+
+  const configuredOrigin = process.env.CLIENT_URL;
+  if (!configuredOrigin || req.get("origin") !== configuredOrigin) {
+    throw new AppError("Invalid request origin", 403);
+  }
+
+  next();
+}

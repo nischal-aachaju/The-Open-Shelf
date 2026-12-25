@@ -9,6 +9,7 @@ import { errorHandler } from "../src/middleware/errorHandler.js";
 import { signToken } from "../src/utils/token.js";
 
 process.env.JWT_SECRET = "protected-routes-test-secret";
+process.env.CLIENT_URL = "http://frontend.example.test";
 
 const users = new Map([
   [11, { id: 11, role: "reader", status: "active" }],
@@ -24,6 +25,7 @@ mock.method(pool, "query", async (_query, values) => {
 });
 
 const app = express();
+app.use(express.json());
 app.use(cookieParser());
 app.use("/api/students", studentRoutes);
 app.use("/api/admin", adminRoutes);
@@ -46,9 +48,16 @@ after(async () => {
   mock.restoreAll();
 });
 
-async function request(path, token) {
-  const headers = token ? { Cookie: `token=${token}` } : {};
-  return fetch(`${baseUrl}${path}`, { headers });
+async function request(path, token, { method = "GET", body, origin } = {}) {
+  const headers = {};
+  if (token) headers.Cookie = `token=${token}`;
+  if (body !== undefined) headers["Content-Type"] = "application/json";
+  if (origin !== undefined) headers.Origin = origin;
+  return fetch(`${baseUrl}${path}`, {
+    method,
+    headers,
+    body: body === undefined ? undefined : JSON.stringify(body),
+  });
 }
 
 test("actual protected routers return 401 without a token", async () => {
@@ -117,5 +126,38 @@ test("system_admin passes authorization on admin routes without database access"
   assert.equal(response.status, 400);
   assert.deepEqual(await response.json(), {
     message: "Status must be pending, active or suspended",
+  });
+});
+
+test("state-changing protected routes require the configured frontend Origin", async (t) => {
+  const token = signToken(12, "library_admin");
+
+  await t.test("missing Origin is rejected", async () => {
+    const response = await request("/api/students", token, {
+      method: "POST",
+      body: {},
+    });
+    assert.equal(response.status, 403);
+    assert.deepEqual(await response.json(), { message: "Invalid request origin" });
+  });
+
+  await t.test("untrusted Origin is rejected", async () => {
+    const response = await request("/api/students", token, {
+      method: "POST",
+      body: {},
+      origin: "https://untrusted.example.test",
+    });
+    assert.equal(response.status, 403);
+    assert.deepEqual(await response.json(), { message: "Invalid request origin" });
+  });
+
+  await t.test("configured frontend Origin reaches the protected handler", async () => {
+    const response = await request("/api/students", token, {
+      method: "POST",
+      body: {},
+      origin: process.env.CLIENT_URL,
+    });
+    assert.equal(response.status, 400);
+    assert.deepEqual(await response.json(), { message: "Name and course are required" });
   });
 });

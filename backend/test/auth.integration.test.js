@@ -89,6 +89,7 @@ test(
       );
       process.env.NODE_ENV = "test";
       process.env.JWT_SECRET = randomBytes(32).toString("hex");
+      process.env.CLIENT_URL = "http://frontend.example.test";
       process.env.DB_HOST = testDatabase.host;
       process.env.DB_PORT = String(testDatabase.port);
       process.env.DB_USER = testDatabase.user;
@@ -149,6 +150,9 @@ test(
       async function request(path, { method = "GET", body, cookie } = {}) {
         const headers = {};
         if (body !== undefined) headers["Content-Type"] = "application/json";
+        if (path === "/login" || path === "/logout") {
+          headers.Origin = process.env.CLIENT_URL;
+        }
         if (cookie) headers.Cookie = cookie;
         return fetch(`${baseUrl}/api/auth${path}`, {
           method,
