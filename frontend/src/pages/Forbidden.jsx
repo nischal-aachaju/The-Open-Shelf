@@ -1,12 +1,10 @@
-import { useLocation, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 
 const Forbidden = () => {
   const navigate = useNavigate();
-  const location = useLocation();
 
   const handleReturn = () => {
-    const from = location.state?.from;
-    navigate(from || "/", { replace: true });
+    navigate("/", { replace: true });
   };
 
   return (

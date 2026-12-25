@@ -1,4 +1,4 @@
-import { api } from "./Client";
+import { api } from "./client";
 
 export function registerUser(details) {
   return api("/auth/register", { method: "POST", body: details });

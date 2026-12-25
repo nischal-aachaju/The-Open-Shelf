@@ -4,7 +4,10 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "test": "node --import ./disable-dotenv-preload.js --test",
+    "test:auth-integration": "node --import ./disable-dotenv-preload.js --test test/auth.integration.test.js",
     "seed:admin": "node src/script/seedAdmin.js"
   },
   "keywords": [],
@@ -14,8 +17,10 @@
   "dependencies": {
     "bcryptjs": "^3.0.3",
     "cookie-parser": "^1.4.7",
+    "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
     "jsonwebtoken": "^9.0.3",
     "pg": "^8.23.1"
   }
