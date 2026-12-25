@@ -14,7 +14,13 @@ const App = () => {
         <Route path="/login" element={<Login />} />
         <Route path="/register" element={<Register />} />
       </Route>
-      <Route element={<ProtectedRoute />}>
+      <Route
+        element={
+          <ProtectedRoute
+            allowedRoles={["reader", "library_admin", "system_admin"]}
+          />
+        }
+      >
         <Route path="/dashboard" element={<Dashboard />} />
       </Route>
     </Routes>
