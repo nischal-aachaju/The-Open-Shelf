@@ -11,6 +11,7 @@ import { notFound } from './src/middleware/notFound.js';
 import { errorHandler } from './src/middleware/errorHandler.js';
 import bookRoutes from './src/routes/bookRoutes.js';
 import adminRoutes from "./src/routes/adminRoutes.js";
+import inventoryRoutes from "./src/routes/inventoryRoutes.js";
 const app=express();
 const PORT=process.env.PORT;
 
@@ -29,6 +30,7 @@ app.use("/api/books", bookRoutes);
 app.use("/api/libraries", libraryRoutes);
 app.use('/api/opening-hours',openingHoursRoutes)
 
+app.use("/api/inventory", inventoryRoutes);
 app.get("/",(req,res)=>{
     res.send ("Hello coder, i am from backend")
 })
