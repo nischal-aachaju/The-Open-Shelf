@@ -9,8 +9,5 @@ export async function initDb() {
   await testConnection();
   await createUsersTable();
   await createLibrariesTable();
-  await ensureDatabase();
-  await testConnection();
-  await createUsersTable();
   await createBooksTable();
 }

@@ -1,3 +1,4 @@
+import "dotenv/config";
 import express from "express";
 import cookieParser from "cookie-parser";
 import { initDb } from './src/config/initDb.js';
@@ -8,9 +9,9 @@ import { notFound } from './src/middleware/notFound.js';
 import { errorHandler } from './src/middleware/errorHandler.js';
 import { protect } from "./src/middleware/authMiddleware.js";
 import bookRoutes from './src/routes/bookRoutes.js';
-
+import adminRoutes from "./src/routes/adminRoutes.js";
 const app=express();
-const PORT=3000;
+const PORT=process.env.PORT;
 
 app.use (express.json());
 app.use (cookieParser());
@@ -21,7 +22,9 @@ app.use ((req,res,next)=>{
 
 app.use("/api/students",protect,studentRoutes)
 app.use('/api/auth',authRoutes)
-
+app.use("/api/admin", adminRoutes);
+app.use("/api/books", bookRoutes);
+app.use("/api/libraries", libraryRoutes);
 app.get("/",(req,res)=>{
     res.send ("Hello coder, i am from backend")
 })

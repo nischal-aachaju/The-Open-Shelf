@@ -1,4 +1,4 @@
-import { findAuthorGenreById } from "../models/bookModel.js";
+import { findAuthorGenreById, listGenres } from "../models/bookModel.js";
 
 export async function getAuthorGenre(req, res, next) {
   try {
@@ -13,6 +13,14 @@ export async function getAuthorGenre(req, res, next) {
     }
 
     res.json(book);
+  } catch (error) {
+    next(error);
+  }
+}
+
+export async function getGenres(req, res, next) {
+  try {
+    res.json({ genres: await listGenres() });
   } catch (error) {
     next(error);
   }
