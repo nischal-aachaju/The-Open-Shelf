@@ -4,11 +4,14 @@ import 'react-toastify/dist/ReactToastify.css'
 import './index.css'
 import App from './App.jsx'
 import { ToastContainer } from 'react-toastify'
-
+import { BrowserRouter } from 'react-router-dom'
+import AuthProvider from './context/AuthProvider.jsx'
 createRoot(document.getElementById('root')).render(
   <StrictMode>
-    <App />
-    <ToastContainer
+    <BrowserRouter>
+      <AuthProvider>
+        <App />
+        <ToastContainer
       position="top-right"
       autoClose={2800}
       hideProgressBar
@@ -17,5 +20,7 @@ createRoot(document.getElementById('root')).render(
       theme="light"
       toastClassName="shelf-toast"
     />
+      </AuthProvider>
+    </BrowserRouter>
   </StrictMode>,
 )

@@ -13,9 +13,10 @@ export default function Button({
 }) {
   return (
     <Component
-      className={`inline-flex min-h-8 items-center justify-center rounded-lg px-4
-text-base font-semibold transition-colors disabled:cursor-not-allowed
-disabled:opacity-60 ${variants[variant]} ${className}`}
+      className={`inline-flex min-h-11 items-center justify-center rounded-lg px-4
+text-base font-semibold transition-colors focus-visible:outline-none
+focus-visible:ring-2 focus-visible:ring-brand-300 focus-visible:ring-offset-2
+disabled:cursor-not-allowed disabled:opacity-60 ${variants[variant]} ${className}`}
       {...props}
     >
       {children}
