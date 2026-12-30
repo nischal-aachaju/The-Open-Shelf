@@ -8,9 +8,7 @@
   --color-brand-700: #1d4ed8;
 }
 
-:root {
- --color-navbar :#FFF8F5
-}
+
 
 .shelf-toast {
   min-height: 0;
@@ -23,3 +21,29 @@
   font-size: 14px;
   font-weight: 500;
 }
+@import url('https://fonts.googleapis.com/css2?family=Merriweather:wght@400;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+:root {
+  --color-navbar :#FFF8F5
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  color: #211a16;
+  background: #fff8f4;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+}
+
+button, a { font: inherit; }
+
+a { color: inherit; }
