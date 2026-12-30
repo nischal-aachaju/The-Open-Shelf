@@ -2,3 +2,15 @@
 :root {
  --color-navbar :#FFF8F5
 }
+
+.shelf-toast {
+  min-height: 0;
+  padding: 12px 16px;
+  border: 1px solid #eee7e3;
+  border-radius: 10px;
+  background: #fff;
+  color: #292524;
+  box-shadow: 0 8px 24px rgb(41 37 36 / 8%);
+  font-size: 14px;
+  font-weight: 500;
+}

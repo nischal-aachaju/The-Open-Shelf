@@ -1,12 +1,15 @@
 import React from 'react'
 import Hero from './components/landing/Hero'
+import AuthProvider from './context/AuthProvider'
 
 
 const App = () => {
   return (
-    <div>
-      <Hero/>
-    </div>
+    <AuthProvider>
+      <div>
+        <Hero />
+      </div>
+    </AuthProvider>
   )
 }
 
