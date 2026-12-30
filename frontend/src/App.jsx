@@ -30,7 +30,8 @@ const App = () => {
         <Route path="/admin" element={<AdminDashboard />} />
       </Route>
     </Routes>
-  )
+
+      )
 }
 
 export default App

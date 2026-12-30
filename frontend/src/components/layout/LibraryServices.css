@@ -1,0 +1,46 @@
+.library-services {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 20px;
+  background: #ffffff;
+  border: 1px solid #ead8cf;
+  border-radius: 16px;
+  max-width: 420px;
+}
+
+.library-services-name {
+  font-size: 20px;
+  color: #2a1a14;
+}
+
+.library-services-list {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 0;
+}
+
+.service-badge {
+  padding: 6px 14px;
+  border-radius: 999px;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.service-yes {
+  background: #e1eadc;
+  color: #3d5a3a;
+}
+
+.service-no {
+  background: #f3dcd6;
+  color: #8a3a2a;
+}
+
+.library-services-message {
+  font-size: 14px;
+  color: #6b5a52;
+}
