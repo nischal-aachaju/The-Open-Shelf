@@ -37,6 +37,15 @@ export async function createLibrariesTable() {
       ADD COLUMN IF NOT EXISTS supports_delivery BOOLEAN NOT NULL DEFAULT FALSE
   `);
 
+  // Older schemas made these columns NOT NULL, which blocks inserting sample libraries
+  await pool.query(`
+    ALTER TABLE libraries
+      ALTER COLUMN registration_number DROP NOT NULL,
+      ALTER COLUMN address DROP NOT NULL,
+      ALTER COLUMN contact_person DROP NOT NULL,
+      ALTER COLUMN phone DROP NOT NULL
+  `);
+
   // Sample libraries, added only when the table is empty
   const count = await pool.query("SELECT COUNT(*) FROM libraries");
   if (Number(count.rows[0].count) === 0) {
@@ -70,9 +79,9 @@ export async function createLibraryWithOwner({ email, passwordHash, library }) {
     const user = userResult.rows[0];
     const libraryResult = await client.query(
       `INSERT INTO libraries (name, registration_number, user_id, address, address_line, contact_person, phone)
-       VALUES ($1, $2, $3, $4, $4, $5, $6)
+       VALUES ($1, $2, $3, $4, $5, $6, $7)
        RETURNING id, name, registration_number, user_id, address, contact_person, phone`,
-      [library.name, library.registrationNumber, user.id, library.address, library.contactPerson, library.phone]
+      [library.name, library.registrationNumber, user.id, library.address, library.address, library.contactPerson, library.phone]
     );
     await client.query("COMMIT");
     return { user, library: libraryResult.rows[0] };

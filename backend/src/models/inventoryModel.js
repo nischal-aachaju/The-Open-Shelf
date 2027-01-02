@@ -33,13 +33,22 @@ export async function getInventoryReportByUserId(userId) {
   }
 
   const inventoryResult = await pool.query(
-    `SELECT b.id AS book_id, b.title, b.author, b.genre,
+    `SELECT b.id AS book_id, b.title, b.author,
+            COALESCE(STRING_AGG(g.name, ', ' ORDER BY g.name), '') AS genre,
+            COALESCE(
+              json_agg(json_build_object('id', g.id, 'name', g.name) ORDER BY g.name)
+                FILTER (WHERE g.id IS NOT NULL),
+              '[]'::json
+            ) AS genres,
             i.total_copies, i.available_copies,
             i.total_copies - i.available_copies AS unavailable_copies,
             i.updated_at
      FROM library_book_inventory i
      JOIN books b ON b.id = i.book_id
+     LEFT JOIN book_genres bg ON bg.book_id = b.id
+     LEFT JOIN genres g ON g.id = bg.genre_id
      WHERE i.library_id = $1
+     GROUP BY b.id, i.total_copies, i.available_copies, i.updated_at
      ORDER BY b.title, b.id`,
     [library.id]
   );

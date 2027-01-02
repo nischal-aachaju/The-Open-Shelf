@@ -179,7 +179,7 @@ export default function Register() {
             <Input
               id="contactPerson"
               name="contactPerson"
-              label="Contact person"
+              label="Librarian name"
               autoComplete="name"
               value={details.contactPerson}
               onChange={handleChange}

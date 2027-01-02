@@ -4,7 +4,6 @@ import { createLibrariesTable } from "../models/libraryModel.js";
 
 import { createBooksTable } from "../models/bookModel.js";
 import { createInventoryTable } from "../models/inventoryModel.js";
-import { createDashboardTables } from "../models/dashboardModel.js";
 
 export async function initDb() {
   await ensureDatabase();
@@ -13,5 +12,4 @@ export async function initDb() {
   await createLibrariesTable();
   await createBooksTable();
   await createInventoryTable();
-  await createDashboardTables();
 }

@@ -1,7 +1,6 @@
 import { Route, Routes } from 'react-router-dom'
 import Hero from './components/landing/Hero'
 import Dashboard from './pages/Dashboard'
-import AdminDashboard from './pages/AdminDashboard'
 import Forbidden from './pages/Forbidden'
 import Login from './pages/Login'
 import Register from './pages/Register'
@@ -25,9 +24,6 @@ const App = () => {
         }
       >
         <Route path="/dashboard" element={<Dashboard />} />
-      </Route>
-      <Route element={<ProtectedRoute allowedRoles={["library_admin", "system_admin"]} />}>
-        <Route path="/admin" element={<AdminDashboard />} />
       </Route>
     </Routes>
 

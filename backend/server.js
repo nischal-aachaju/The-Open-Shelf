@@ -5,7 +5,6 @@ import { createCorsMiddleware } from "./src/config/cors.js";
 import { initDb } from './src/config/initDb.js';
 import authRoutes from './src/routes/authRoutes.js'
 import libraryRoutes from './src/routes/libraryRoutes.js'; // NEW
-import openingHoursRoutes from './src/routes/openingHoursRoutes.js';
 import { notFound } from './src/middleware/notFound.js';
 import { errorHandler } from './src/middleware/errorHandler.js';
 import bookRoutes from './src/routes/bookRoutes.js';
@@ -38,7 +37,6 @@ app.use('/api/auth',authRoutes)
 app.use("/api/admin", adminRoutes);
 app.use("/api/books", bookRoutes);
 app.use("/api/libraries", libraryRoutes);
-app.use('/api/opening-hours',openingHoursRoutes)
 
 app.use("/api/inventory", inventoryRoutes);
 app.get("/",(req,res)=>{
