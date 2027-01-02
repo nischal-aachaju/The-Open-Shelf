@@ -1,6 +1,4 @@
 import { useCallback, useEffect, useState } from 'react'
-import Navbar from '../components/layout/Navbar'
-import Footer from '../components/layout/Footer'
 import { api } from '../api/client'
 
 export default function AdminDashboard() {
@@ -60,7 +58,6 @@ export default function AdminDashboard() {
 
   return (
     <div className="min-h-screen bg-[#f7f4ef] text-slate-800">
-      <Navbar />
       <main className="mx-auto max-w-6xl px-4 py-10">
         <header className="mb-6">
           <p className="text-xs font-bold uppercase tracking-[0.25em] text-[#a14a2b]">The Open Shelf</p>
@@ -85,7 +82,7 @@ export default function AdminDashboard() {
             <p className="rounded-lg bg-slate-50 px-4 py-10 text-center text-slate-500">There are no pending library requests.</p>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full min-w-[760px] text-left text-sm">
+              <table className="w-full min-w-190 text-left text-sm">
                 <thead className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
                   <tr>
                     <th className="px-3 py-3">Library</th>
@@ -126,8 +123,6 @@ export default function AdminDashboard() {
           )}
         </section>
       </main>
-      <Footer />
-
       {pendingReview && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/50 px-4" role="presentation">
           <section className="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl" role="dialog" aria-modal="true" aria-labelledby="review-dialog-title" aria-describedby="review-dialog-description">

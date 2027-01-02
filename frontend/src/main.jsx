@@ -12,7 +12,7 @@ createRoot(document.getElementById('root')).render(
       <AuthProvider>
         <App />
         <ToastContainer
-      position="top-right"
+      position="button-right"
       autoClose={3000}
       hideProgressBar
       closeButton={false}
