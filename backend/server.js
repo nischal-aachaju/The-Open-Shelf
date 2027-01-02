@@ -4,7 +4,6 @@ import cookieParser from "cookie-parser";
 import { createCorsMiddleware } from "./src/config/cors.js";
 import { initDb } from './src/config/initDb.js';
 import authRoutes from './src/routes/authRoutes.js'
-import studentRoutes from './src/routes/studentRoutes.js';
 import libraryRoutes from './src/routes/libraryRoutes.js'; // NEW
 import openingHoursRoutes from './src/routes/openingHoursRoutes.js';
 import { notFound } from './src/middleware/notFound.js';
@@ -35,7 +34,6 @@ app.use ((req,res,next)=>{
     next();
 });
 
-app.use("/api/students", studentRoutes)
 app.use('/api/auth',authRoutes)
 app.use("/api/admin", adminRoutes);
 app.use("/api/books", bookRoutes);
