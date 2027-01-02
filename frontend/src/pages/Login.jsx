@@ -33,7 +33,7 @@ export default function Login() {
 
     setIsSubmitting(true);
     try {
-      await login({
+      const data = await login({
         email: credentials.email.trim(),
         password: credentials.password,
       });
@@ -45,7 +45,7 @@ export default function Login() {
             search: requestedLocation.search,
             hash: requestedLocation.hash,
           }
-        : "/dashboard";
+        : data.user.role === "system_admin" ? "/admin" : "/dashboard";
       navigate(destination, { replace: true });
     } catch (error) {
       setSubmitError(error.message || "Unable to log in. Please try again.");
